@@ -411,13 +411,9 @@ worldbody
 ### 7.2 局部坐标到世界坐标的转换
 
 对于直接位于 `worldbody` 下的刚体，内部几何体的位置满足：
-
 $$
 \mathbf{p}_{world}
-=
-\mathbf{R}_{body}\mathbf{p}_{local}
-+
-\mathbf{t}_{body}
+= \mathbf{R}_{body} \mathbf{p}_{local} + \mathbf{t}_{body}
 $$
 
 其中：
