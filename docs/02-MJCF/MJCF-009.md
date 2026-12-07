@@ -63,11 +63,7 @@ $$
 
 那么在刚体发生平移和旋转的过程中：
 
-$$
-\|\mathbf{p}_1-\mathbf{p}_2\|_2
-=
-\mathrm{constant}
-$$
+$$\|\mathbf{p}_1-\mathbf{p}_2\|_2 = \mathrm{constant}$$
 
 这意味着刚体可以：
 
@@ -180,15 +176,7 @@ worldbody
 
 此时，球体的位置直接相对于世界坐标系定义。
 
-$$
-\mathbf{p}_{world}
-=
-\begin{bmatrix}
-1\\
-0\\
-0.5
-\end{bmatrix}
-$$
+$$\mathbf{p}_{world} = \begin{bmatrix} 1\\ 0\\ 0.5 \end{bmatrix}$$
 
 ### 5.2 使用 body 的情况
 
@@ -220,15 +208,7 @@ $$
 
 由于球体位于刚体坐标系原点，因此其世界坐标仍然为：
 
-$$
-\mathbf{p}_{world}
-=
-\begin{bmatrix}
-1\\
-0\\
-0.5
-\end{bmatrix}
-$$
+$$\mathbf{p}_{world} = \begin{bmatrix} 1\\ 0\\ 0.5 \end{bmatrix}$$
 
 虽然两种写法的可视化结果相同，但是它们的模型组织方式不同。
 
@@ -257,13 +237,7 @@ $$
 
 当刚体没有旋转时，几何体的世界位置可以通过简单的向量加法计算：
 
-$$
-\mathbf{p}_{world}
-=
-\mathbf{p}_{body}
-+
-\mathbf{p}_{local}
-$$
+$$\mathbf{p}_{world} = \mathbf{p}_{body} + \mathbf{p}_{local}$$
 
 需要注意，这个简化公式只适用于刚体坐标轴与世界坐标轴方向一致的情况。
 
@@ -622,23 +596,11 @@ worldbody
 
 由于刚体坐标系原点位于桌面上表面，因此桌面几何体中心的局部高度为：
 
-$$
-z_{top}^{local}
-=
--\frac{0.04}{2}
-=
--0.02
-$$
+$$z_{top}^{local} = -\frac{0.04}{2} = -0.02$$
 
 桌腿中心的局部高度为：
 
-$$
-z_{leg}^{local}
-=
-0.35-0.74
-=
--0.39
-$$
+$$z_{leg}^{local} = 0.35-0.74 = -0.39$$
 
 各个几何体的位置转换如下：
 
@@ -931,15 +893,7 @@ $$
 
 再加上刚体的平移：
 
-$$
-\mathbf{p}_{world}
-=
-\begin{bmatrix}
-1\\
-0.2\\
-0.1
-\end{bmatrix}
-$$
+$$\mathbf{p}_{world} = \begin{bmatrix} 1\\ 0.2\\ 0.1 \end{bmatrix}$$
 
 预期结果：
 
