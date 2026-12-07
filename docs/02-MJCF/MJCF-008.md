@@ -325,21 +325,11 @@ euler="0 0 90"
 
 角度与弧度之间的关系为：
 
-$$
-\theta_{\mathrm{rad}}
-=
-\theta_{\mathrm{deg}}
-\frac{\pi}{180}
-$$
+$$\theta_{\mathrm{rad}} = \theta_{\mathrm{deg}} \frac{\pi}{180}$$
 
 反向转换为：
 
-$$
-\theta_{\mathrm{deg}}
-=
-\theta_{\mathrm{rad}}
-\frac{180}{\pi}
-$$
+$$\theta_{\mathrm{deg}} = \theta_{\mathrm{rad}} \frac{180}{\pi}$$
 
 常用角度转换如下：
 
@@ -445,13 +435,7 @@ euler="30 45 60"
 
 采用列向量表示时，对应旋转矩阵为：
 
-$$
-\mathbf{R}
-=
-\mathbf{R}_x(30^\circ)
-\mathbf{R}_y(45^\circ)
-\mathbf{R}_z(60^\circ)
-$$
+$$\mathbf{R} = \mathbf{R}_x(30^\circ) \mathbf{R}_y(45^\circ) \mathbf{R}_z(60^\circ)$$
 
 ### 8.2 固定坐标轴旋转
 
@@ -805,11 +789,7 @@ $$
 
 如果支撑表面的高度为 z_surface，则圆柱体中心高度为：
 
-$$
-z_{\mathrm{center}}
-=
-z_{\mathrm{surface}}+h_z
-$$
+$$z_{\mathrm{center}} = z_{\mathrm{surface}}+h_z$$
 
 例如：
 
@@ -822,13 +802,7 @@ $$
 
 计算得到：
 
-$$
-h_z
-=
-0.15\cos45^\circ
-+
-0.05\sin45^\circ
-$$
+$$h_z = 0.15\cos45^\circ + 0.05\sin45^\circ$$
 
 $$
 h_z\approx0.141421

@@ -261,28 +261,11 @@ body_a 世界位置 = (1, 0, 0.5)
 
 那么 `body_b` 的世界位置为：
 
-$$
-\mathbf{p}_B^W
-=
-\mathbf{p}_A^W+\mathbf{p}_B^A
-$$
+$$\mathbf{p}_B^W = \mathbf{p}_A^W+\mathbf{p}_B^A$$
 
 代入数值：
 
-$$
-\mathbf{p}_B^W=
-\begin{bmatrix}
-1\\
-0\\
-0.5
-\end{bmatrix}
-+
-\begin{bmatrix}
-0.3\\
-0\\
-0.2
-\end{bmatrix}
-$$
+$$\mathbf{p}_B^W= \begin{bmatrix} 1\\ 0\\ 0.5 \end{bmatrix} + \begin{bmatrix} 0.3\\ 0\\ 0.2 \end{bmatrix}$$
 
 得到：
 
@@ -419,25 +402,11 @@ $$
 
 那么，在固定连接或关节处于参考配置时，子刚体的世界位置为：
 
-$$
-\boxed{
-\mathbf{p}_C^W
-=
-\mathbf{p}_P^W
-+
-\mathbf{R}_P^W\mathbf{p}_C^P
-}
-$$
+$$\boxed{ \mathbf{p}_C^W = \mathbf{p}_P^W + \mathbf{R}_P^W\mathbf{p}_C^P }$$
 
 子刚体的世界朝向为：
 
-$$
-\boxed{
-\mathbf{R}_C^W
-=
-\mathbf{R}_P^W\mathbf{R}_C^P
-}
-$$
+$$\boxed{ \mathbf{R}_C^W = \mathbf{R}_P^W\mathbf{R}_C^P }$$
 
 因此，子刚体的世界位姿同时受到以下因素影响：
 
@@ -797,20 +766,7 @@ python main.py
 
 此时，末端标记的世界位置为：
 
-$$
-\mathbf{p}_{end}=
-\begin{bmatrix}
-0.3\\
-0.25+0.2\\
-1
-\end{bmatrix}
-=
-\begin{bmatrix}
-0.3\\
-0.45\\
-1
-\end{bmatrix}
-$$
+$$\mathbf{p}_{end}= \begin{bmatrix} 0.3\\ 0.25+0.2\\ 1 \end{bmatrix} = \begin{bmatrix} 0.3\\ 0.45\\ 1 \end{bmatrix}$$
 
 ### 10.4 修改最后一个刚体的朝向
 
@@ -1150,17 +1106,7 @@ $$
 
 那么末端执行器相对于世界坐标系的位姿可以表示为：
 
-$$
-\boxed{
-\mathbf{T}_{WE}
-=
-\mathbf{T}_{WB}
-\mathbf{T}_{B1}(q_1)
-\mathbf{T}_{12}(q_2)
-\mathbf{T}_{23}(q_3)
-\mathbf{T}_{3E}
-}
-$$
+$$\boxed{ \mathbf{T}_{WE} = \mathbf{T}_{WB} \mathbf{T}_{B1}(q_1) \mathbf{T}_{12}(q_2) \mathbf{T}_{23}(q_3) \mathbf{T}_{3E} }$$
 
 其中：
 

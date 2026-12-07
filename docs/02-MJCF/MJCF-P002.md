@@ -249,15 +249,7 @@ worldbody
 
 刚体原点位于世界坐标：
 
-$$
-\mathbf{p}_{pivot}^{W}
-=
-\begin{bmatrix}
-0\\
-0\\
-1.2
-\end{bmatrix}
-$$
+$$\mathbf{p}_{pivot}^{W} = \begin{bmatrix} 0\\ 0\\ 1.2 \end{bmatrix}$$
 
 ### 7.2 创建旋转关节
 
@@ -573,17 +565,7 @@ $$
 
 因此：
 
-$$
-\boxed{
-\mathbf{p}_{tip}^{W}
-=
-\begin{bmatrix}
-L\sin\theta\\
-0\\
-H-L\cos\theta
-\end{bmatrix}
-}
-$$
+$$\boxed{ \mathbf{p}_{tip}^{W} = \begin{bmatrix} L\sin\theta\\ 0\\ H-L\cos\theta \end{bmatrix} }$$
 
 ### 11.1 初始位置计算
 
@@ -955,13 +937,7 @@ Tip position shape: (5001, 3)
 
 通过这一程序，我们可以得到单摆的完整运动轨迹：
 
-$$
-\mathcal{D}
-=
-\{
-(t_i,q_i,\dot{q}_i,\mathbf{p}_i)
-\}_{i=0}^{N}
-$$
+$$\mathcal{D} = \{ (t_i,q_i,\dot{q}_i,\mathbf{p}_i) \}_{i=0}^{N}$$
 
 这里已经形成了一个最基础的机器人运动数据集。
 
@@ -1454,12 +1430,7 @@ $$
 
 进一步对正运动学求导：
 
-$$
-\dot{\mathbf{p}}
-=
-\frac{\partial f(q)}{\partial q}
-\dot{q}
-$$
+$$\dot{\mathbf{p}} = \frac{\partial f(q)}{\partial q} \dot{q}$$
 
 可以得到：
 
@@ -1491,27 +1462,11 @@ $$
 
 定义：
 
-$$
-\mathbf{p}_{pivot}
-=
-\begin{bmatrix}
-0\\
-0\\
-H
-\end{bmatrix}
-$$
+$$\mathbf{p}_{pivot} = \begin{bmatrix} 0\\ 0\\ H \end{bmatrix}$$
 
 以及：
 
-$$
-\mathbf{p}_{tip,t}
-=
-\begin{bmatrix}
-x_t\\
-y_t\\
-z_t
-\end{bmatrix}
-$$
+$$\mathbf{p}_{tip,t} = \begin{bmatrix} x_t\\ y_t\\ z_t \end{bmatrix}$$
 
 则时刻 t 的关键点状态可以表示为：
 
@@ -1540,23 +1495,11 @@ $$
 
 如果进一步预测下一时刻的关键点位置，可以定义末端 Point Flow：
 
-$$
-\Delta\mathbf{p}_t
-=
-\mathbf{p}_{tip,t+1}
--
-\mathbf{p}_{tip,t}
-$$
+$$\Delta\mathbf{p}_t = \mathbf{p}_{tip,t+1} - \mathbf{p}_{tip,t}$$
 
 从而得到：
 
-$$
-\mathbf{p}_{tip,t+1}
-=
-\mathbf{p}_{tip,t}
-+
-\Delta\mathbf{p}_t
-$$
+$$\mathbf{p}_{tip,t+1} = \mathbf{p}_{tip,t} + \Delta\mathbf{p}_t$$
 
 但是，任意预测得到的 Point Flow 并不一定满足单摆的物理运动约束。
 

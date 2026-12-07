@@ -376,11 +376,7 @@ $$
 
 对于旋转关节：
 
-$$
-\mathbf{R}(\mathbf{a},\theta)
-=
-\mathbf{R}(-\mathbf{a},-\theta)
-$$
+$$\mathbf{R}(\mathbf{a},\theta) = \mathbf{R}(-\mathbf{a},-\theta)$$
 
 这说明，关节轴取反不会改变关节所允许的运动集合，但是会改变关节坐标的正方向。
 
@@ -1250,19 +1246,11 @@ $$
 
 可以将旋转关节的基本几何定义抽象为：
 
-$$
-J_{\mathrm{hinge}}
-=
-(\mathbf{c},\hat{\mathbf{a}})
-$$
+$$J_{\mathrm{hinge}} = (\mathbf{c},\hat{\mathbf{a}})$$
 
 将滑动关节的基本几何定义抽象为：
 
-$$
-J_{\mathrm{slide}}
-=
-(\hat{\mathbf{a}})
-$$
+$$J_{\mathrm{slide}} = (\hat{\mathbf{a}})$$
 
 其中：
 

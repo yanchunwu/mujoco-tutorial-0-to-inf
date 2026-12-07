@@ -540,11 +540,7 @@ $$
 
 那么作用于滑动关节的广义力可以表示为：
 
-$$
-F_{\mathrm{joint}}
-=
-\mathbf{a}^{T}\mathbf{F}
-$$
+$$F_{\mathrm{joint}} = \mathbf{a}^{T}\mathbf{F}$$
 
 这里假设两个向量在同一个坐标系下表达。
 
@@ -622,20 +618,11 @@ $$
 
 上一节中，旋转关节的广义力矩为：
 
-$$
-\tau_{\mathrm{hinge}}
-=
-\mathbf{a}^{T}
-(\mathbf{r}\times\mathbf{F})
-$$
+$$\tau_{\mathrm{hinge}} = \mathbf{a}^{T} (\mathbf{r}\times\mathbf{F})$$
 
 本节中，滑动关节的广义力为：
 
-$$
-F_{\mathrm{slide}}
-=
-\mathbf{a}^{T}\mathbf{F}
-$$
+$$F_{\mathrm{slide}} = \mathbf{a}^{T}\mathbf{F}$$
 
 | 关节类型 | 驱动关节运动的物理量 |
 |---|---|

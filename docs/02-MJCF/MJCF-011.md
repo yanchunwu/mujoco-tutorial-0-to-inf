@@ -1092,15 +1092,7 @@ MuJoCo 使用数值积分和软约束接触模型处理物体之间的接触。
 
 对于一个自由刚体，可以将其初始位置配置表示为：
 
-$$
-\mathbf{q}
-=
-\begin{bmatrix}
-\mathbf{p}\\
-\mathbf{q}_R
-\end{bmatrix}
-\in\mathbb{R}^{7}
-$$
+$$\mathbf{q} = \begin{bmatrix} \mathbf{p}\\ \mathbf{q}_R \end{bmatrix} \in\mathbb{R}^{7}$$
 
 其中：
 

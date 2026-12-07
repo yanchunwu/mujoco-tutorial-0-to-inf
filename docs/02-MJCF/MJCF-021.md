@@ -948,11 +948,7 @@ $$
 
 在默认惯性推断规则下：
 
-$$
-m_{hammer}
-=
-m_{handle}+m_{head}
-$$
+$$m_{hammer} = m_{handle}+m_{head}$$
 
 因此：
 
@@ -1034,21 +1030,11 @@ $$
 
 如果暂时使用实心圆柱体作为简化模型，可以根据真实质量和简化模型体积计算等效密度：
 
-$$
-\boxed{
-\rho_{effective}
-=
-\frac{m_{real}}{V_{model}}
-}
-$$
+$$\boxed{ \rho_{effective} = \frac{m_{real}}{V_{model}} }$$
 
 代入参数：
 
-$$
-\rho_{effective}
-=
-\frac{0.2}{0.00050265}
-$$
+$$\rho_{effective} = \frac{0.2}{0.00050265}$$
 
 得到：
 
@@ -1273,11 +1259,7 @@ $$
 
 可以将物体状态进一步表示为：
 
-$$
-\mathcal{O}
-=
-(\mathcal{P},\boldsymbol{\theta}_{phys})
-$$
+$$\mathcal{O} = (\mathcal{P},\boldsymbol{\theta}_{phys})$$
 
 其中：
 
@@ -1286,26 +1268,13 @@ $$
 
 物理属性可以包括：
 
-$$
-\boldsymbol{\theta}_{phys}
-=
-(m,\mathbf{c},\mathbf{I},\mu,\ldots)
-$$
+$$\boldsymbol{\theta}_{phys} = (m,\mathbf{c},\mathbf{I},\mu,\ldots)$$
 
 分别对应质量、质心、惯性、摩擦等属性。
 
 进一步，物体的状态演化可以抽象为：
 
-$$
-\mathcal{P}_{t+1}
-=
-f(
-\mathcal{P}_t,
-\mathbf{a}_t,
-\boldsymbol{\theta}_{phys},
-\mathbf{z}_t
-)
-$$
+$$\mathcal{P}_{t+1} = f( \mathcal{P}_t, \mathbf{a}_t, \boldsymbol{\theta}_{phys}, \mathbf{z}_t )$$
 
 其中 z 表示速度、接触状态、环境条件等其他影响动力学演化的变量。
 
@@ -1438,11 +1407,7 @@ print(model.body("wood_block").inertia)
 
 根据：
 
-$$
-\rho_{effective}
-=
-\frac{m_{real}}{V_{model}}
-$$
+$$\rho_{effective} = \frac{m_{real}}{V_{model}}$$
 
 计算其等效密度。
 

@@ -183,11 +183,7 @@ friction="滑动摩擦 扭转摩擦 滚动摩擦"
 
 也可以表示为：
 
-$$
-\boldsymbol{\mu}
-=
-(\mu_s,\mu_t,\mu_r)
-$$
+$$\boldsymbol{\mu} = (\mu_s,\mu_t,\mu_r)$$
 
 这里的下标 s 表示 sliding，而不是 static。
 
@@ -483,13 +479,7 @@ MuJoCo 支持以下四种取值：
 
 当两个 geom 的 priority 相同时，摩擦参数逐分量取最大值。
 
-$$
-\boxed{
-\boldsymbol{\mu}_{contact}
-=
-\max(\boldsymbol{\mu}_A,\boldsymbol{\mu}_B)
-}
-$$
+$$\boxed{ \boldsymbol{\mu}_{contact} = \max(\boldsymbol{\mu}_A,\boldsymbol{\mu}_B) }$$
 
 这里的 max 表示逐元素取最大值。
 
@@ -779,16 +769,7 @@ $$
 
 因此，木块的世界坐标可以通过以下关系计算：
 
-$$
-\mathbf{p}_{block}
-=
-\mathbf{p}_r
-+
-\mathbf{R}_y(-20^\circ)
-\begin{bmatrix}
-0.4\\y\\0.081
-\end{bmatrix}
-$$
+$$\mathbf{p}_{block} = \mathbf{p}_r + \mathbf{R}_y(-20^\circ) \begin{bmatrix} 0.4\\y\\0.081 \end{bmatrix}$$
 
 计算得到近似结果：
 
@@ -1445,17 +1426,7 @@ $$
 
 如果能够通过相机获取真实物体的运动轨迹，可以将摩擦参数辨识表示为优化问题：
 
-$$
-\mu^*
-=
-\arg\min_{\mu}
-\sum_{t=1}^{T}
-\left\|
-\mathbf{p}^{sim}_t(\mu)
--
-\mathbf{p}^{real}_t
-\right\|^2
-$$
+$$\mu^* = \arg\min_{\mu} \sum_{t=1}^{T} \left\| \mathbf{p}^{sim}_t(\mu) - \mathbf{p}^{real}_t \right\|^2$$
 
 其中：
 
@@ -1471,11 +1442,7 @@ $$
 
 在上一节中，我们将一个刚体的几何与惯性属性表示为：
 
-$$
-\mathcal{O}
-=
-(\mathcal{P},m,\mathbf{c},\mathbf{I})
-$$
+$$\mathcal{O} = (\mathcal{P},m,\mathbf{c},\mathbf{I})$$
 
 其中 P 表示物体的几何关键点集合。
 
@@ -1483,11 +1450,7 @@ $$
 
 可以将两个物体之间的接触关系表示为：
 
-$$
-\mathcal{C}_{ij}
-=
-(\mathbf{p}_c,\mathbf{n},\boldsymbol{\mu}_{ij})
-$$
+$$\mathcal{C}_{ij} = (\mathbf{p}_c,\mathbf{n},\boldsymbol{\mu}_{ij})$$
 
 其中：
 

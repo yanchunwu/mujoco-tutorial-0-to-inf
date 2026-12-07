@@ -180,27 +180,11 @@ R 表示 Revolute Joint，即旋转关节。
 
 将基座坐标系原点设置在地面中心：
 
-$$
-\mathbf{p}_{base}^{W}
-=
-\begin{bmatrix}
-0\\
-0\\
-0
-\end{bmatrix}
-$$
+$$\mathbf{p}_{base}^{W} = \begin{bmatrix} 0\\ 0\\ 0 \end{bmatrix}$$
 
 基座高度为 0.2 m，因此第一关节中心设置在：
 
-$$
-\mathbf{p}_{joint_1}^{W}
-=
-\begin{bmatrix}
-0\\
-0\\
-0.2
-\end{bmatrix}
-$$
+$$\mathbf{p}_{joint_1}^{W} = \begin{bmatrix} 0\\ 0\\ 0.2 \end{bmatrix}$$
 
 ### 5.3 第一连杆坐标系
 
@@ -219,15 +203,7 @@ Joint 1      O────────────● Joint 2
 
 第一连杆末端的局部坐标为：
 
-$$
-\mathbf{p}_{joint_2}^{B_1}
-=
-\begin{bmatrix}
-L_1\\
-0\\
-0
-\end{bmatrix}
-$$
+$$\mathbf{p}_{joint_2}^{B_1} = \begin{bmatrix} L_1\\ 0\\ 0 \end{bmatrix}$$
 
 ### 5.4 第二连杆坐标系
 
@@ -710,26 +686,13 @@ nu: 0
 
 对于本节双关节机械臂：
 
-$$
-\mathbf{q}
-=
-\begin{bmatrix}
-q_1\\
-q_2
-\end{bmatrix}
-$$
+$$\mathbf{q} = \begin{bmatrix} q_1\\ q_2 \end{bmatrix}$$
 
 由于两个关节都是旋转关节，因此关节空间是二维的。
 
 考虑关节限位后，其允许配置范围为：
 
-$$
-\mathcal{Q}
-=
-[-150^\circ,150^\circ]
-\times
-[-135^\circ,135^\circ]
-$$
+$$\mathcal{Q} = [-150^\circ,150^\circ] \times [-135^\circ,135^\circ]$$
 
 在 MuJoCo 的运行时数据中，旋转关节位置使用弧度表示：
 
@@ -767,15 +730,7 @@ $$
 
 末端位置可以表示为：
 
-$$
-\mathbf{p}_{ee}
-=
-\begin{bmatrix}
-x\\
-y\\
-z
-\end{bmatrix}
-$$
+$$\mathbf{p}_{ee} = \begin{bmatrix} x\\ y\\ z \end{bmatrix}$$
 
 对于本节机械臂，由于末端始终位于水平平面内：
 
@@ -785,26 +740,11 @@ $$
 
 因此，可以使用二维位置描述末端任务：
 
-$$
-\mathbf{x}
-=
-\begin{bmatrix}
-x\\
-y
-\end{bmatrix}
-$$
+$$\mathbf{x} = \begin{bmatrix} x\\ y \end{bmatrix}$$
 
 如果还需要考虑末端朝向，则可以定义平面末端位姿：
 
-$$
-\mathbf{x}_{pose}
-=
-\begin{bmatrix}
-x\\
-y\\
-\phi
-\end{bmatrix}
-$$
+$$\mathbf{x}_{pose} = \begin{bmatrix} x\\ y\\ \phi \end{bmatrix}$$
 
 其中 φ 表示末端绕 Z 轴的朝向。
 
@@ -845,16 +785,7 @@ $$
 
 末端位置为：
 
-$$
-\mathbf{p}_{ee}
-=
-\mathbf{p}_1+
-\begin{bmatrix}
-L_2\cos(q_1+q_2)\\
-L_2\sin(q_1+q_2)\\
-0
-\end{bmatrix}
-$$
+$$\mathbf{p}_{ee} = \mathbf{p}_1+ \begin{bmatrix} L_2\cos(q_1+q_2)\\ L_2\sin(q_1+q_2)\\ 0 \end{bmatrix}$$
 
 展开后得到：
 
@@ -918,15 +849,7 @@ $$
 
 因此：
 
-$$
-\mathbf{p}_{ee}
-=
-\begin{bmatrix}
-0.7\\
-0\\
-0.2
-\end{bmatrix}
-$$
+$$\mathbf{p}_{ee} = \begin{bmatrix} 0.7\\ 0\\ 0.2 \end{bmatrix}$$
 
 ### 15.5 示例配置
 
@@ -1142,17 +1065,7 @@ $$
 
 那么位置工作空间可以定义为：
 
-$$
-\boxed{
-\mathcal{W}
-=
-\{
-f(\mathbf{q})
-\mid
-\mathbf{q}\in\mathcal{Q}
-\}
-}
-$$
+$$\boxed{ \mathcal{W} = \{ f(\mathbf{q}) \mid \mathbf{q}\in\mathcal{Q} \} }$$
 
 也就是说，将所有允许的关节配置通过正运动学映射到末端空间，就可以得到机器人的工作空间。
 
@@ -1207,14 +1120,7 @@ $$
 
 最小可达半径为：
 
-$$
-r_{\min}
-=
-\sqrt{
-L_1^2+L_2^2+
-2L_1L_2\cos135^\circ
-}
-$$
+$$r_{\min} = \sqrt{ L_1^2+L_2^2+ 2L_1L_2\cos135^\circ }$$
 
 代入参数：
 
@@ -1381,15 +1287,7 @@ $$
 
 例如，给定目标位置：
 
-$$
-\mathbf{p}_{target}
-=
-\begin{bmatrix}
-0.4\\
-0.3\\
-0.2
-\end{bmatrix}
-$$
+$$\mathbf{p}_{target} = \begin{bmatrix} 0.4\\ 0.3\\ 0.2 \end{bmatrix}$$
 
 我们希望求出：
 
@@ -1421,16 +1319,7 @@ $$
 
 进一步可以计算：
 
-$$
-q_1=
-\operatorname{atan2}(y,x)
--
-\operatorname{atan2}
-(
-L_2\sin q_2,
-L_1+L_2\cos q_2
-)
-$$
+$$q_1= \operatorname{atan2}(y,x) - \operatorname{atan2} ( L_2\sin q_2, L_1+L_2\cos q_2 )$$
 
 同一个目标位置可能对应两个不同的机器人配置。
 
@@ -1455,56 +1344,21 @@ $$
 
 对时间求导，可以得到：
 
-$$
-\boxed{
-\dot{\mathbf{x}}
-=
-\mathbf{J}(\mathbf{q})
-\dot{\mathbf{q}}
-}
-$$
+$$\boxed{ \dot{\mathbf{x}} = \mathbf{J}(\mathbf{q}) \dot{\mathbf{q}} }$$
 
 其中 J 称为雅可比矩阵（Jacobian）。
 
 对于本节二维位置任务：
 
-$$
-\mathbf{J}
-=
-\begin{bmatrix}
-\frac{\partial x}{\partial q_1}
-&
-\frac{\partial x}{\partial q_2}\\
-\frac{\partial y}{\partial q_1}
-&
-\frac{\partial y}{\partial q_2}
-\end{bmatrix}
-$$
+$$\mathbf{J} = \begin{bmatrix} \frac{\partial x}{\partial q_1} & \frac{\partial x}{\partial q_2}\\ \frac{\partial y}{\partial q_1} & \frac{\partial y}{\partial q_2} \end{bmatrix}$$
 
 根据正运动学方程：
 
-$$
-\mathbf{J}
-=
-\begin{bmatrix}
--L_1\sin q_1-L_2\sin(q_1+q_2)
-&
--L_2\sin(q_1+q_2)\\
-L_1\cos q_1+L_2\cos(q_1+q_2)
-&
-L_2\cos(q_1+q_2)
-\end{bmatrix}
-$$
+$$\mathbf{J} = \begin{bmatrix} -L_1\sin q_1-L_2\sin(q_1+q_2) & -L_2\sin(q_1+q_2)\\ L_1\cos q_1+L_2\cos(q_1+q_2) & L_2\cos(q_1+q_2) \end{bmatrix}$$
 
 雅可比矩阵的行列式为：
 
-$$
-\boxed{
-\det(\mathbf{J})
-=
-L_1L_2\sin q_2
-}
-$$
+$$\boxed{ \det(\mathbf{J}) = L_1L_2\sin q_2 }$$
 
 当：
 
@@ -1584,11 +1438,7 @@ python workspace.py
 
 此时最小可达半径变为：
 
-$$
-r_{\min}
-=
-\sqrt{0.4^2+0.3^2}
-$$
+$$r_{\min} = \sqrt{0.4^2+0.3^2}$$
 
 即：
 
@@ -1828,13 +1678,7 @@ $$
 
 进一步定义机器人关键点流：
 
-$$
-\Delta\mathcal{P}_t
-=
-\mathcal{P}_{t+1}
--
-\mathcal{P}_t
-$$
+$$\Delta\mathcal{P}_t = \mathcal{P}_{t+1} - \mathcal{P}_t$$
 
 从而可以使用三维关键点运动描述机器人动作所产生的几何变化。
 
@@ -1855,14 +1699,7 @@ $$
 
 因此，可以将点空间目标与机器人运动学约束结合起来：
 
-$$
-\boxed{
-\mathbf{q}^{*}
-=
-\arg\min_{\mathbf{q}\in\mathcal{Q}}
-\|F(\mathbf{q})-\mathcal{P}_{target}\|_F^2
-}
-$$
+$$\boxed{ \mathbf{q}^{*} = \arg\min_{\mathbf{q}\in\mathcal{Q}} \|F(\mathbf{q})-\mathcal{P}_{target}\|_F^2 }$$
 
 该优化问题描述的是：寻找一个满足关节范围的机器人配置，使其关键点尽可能接近目标关键点。
 
@@ -1977,11 +1814,7 @@ body + joint + geom + site
 
 机器人结构可以抽象为：
 
-$$
-\mathcal{R}
-=
-(\mathcal{B},\mathcal{J},\mathcal{G},\mathcal{S})
-$$
+$$\mathcal{R} = (\mathcal{B},\mathcal{J},\mathcal{G},\mathcal{S})$$
 
 其中：
 

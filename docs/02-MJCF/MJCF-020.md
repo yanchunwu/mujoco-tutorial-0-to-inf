@@ -333,15 +333,7 @@ $$
 
 在地球重力环境下：
 
-$$
-\mathbf{g}
-=
-\begin{bmatrix}
-0\\
-0\\
--9.81
-\end{bmatrix}
-$$
+$$\mathbf{g} = \begin{bmatrix} 0\\ 0\\ -9.81 \end{bmatrix}$$
 
 不同质量的物体受到的重力不同：
 
@@ -665,14 +657,7 @@ python force_test.py
 
 质心（Center of Mass，CoM）可以表示为：
 
-$$
-\boxed{
-\mathbf{c}
-=
-\frac{\sum_{i=1}^{N}m_i\mathbf{c}_i}
-{\sum_{i=1}^{N}m_i}
-}
-$$
+$$\boxed{ \mathbf{c} = \frac{\sum_{i=1}^{N}m_i\mathbf{c}_i} {\sum_{i=1}^{N}m_i} }$$
 
 其中：
 

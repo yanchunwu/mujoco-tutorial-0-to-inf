@@ -187,15 +187,7 @@ $$
 
 因此，第一摆杆末端在其局部坐标系中的位置为：
 
-$$
-\mathbf{p}_{P_1}^{B_1}
-=
-\begin{bmatrix}
-0\\
-0\\
--L_1
-\end{bmatrix}
-$$
+$$\mathbf{p}_{P_1}^{B_1} = \begin{bmatrix} 0\\ 0\\ -L_1 \end{bmatrix}$$
 
 ### 5.3 第二摆杆坐标系
 
@@ -590,25 +582,11 @@ python main.py
 
 系统的广义位置为：
 
-$$
-\mathbf{q}
-=
-\begin{bmatrix}
-q_1\\
-q_2
-\end{bmatrix}
-$$
+$$\mathbf{q} = \begin{bmatrix} q_1\\ q_2 \end{bmatrix}$$
 
 系统的广义速度为：
 
-$$
-\dot{\mathbf{q}}
-=
-\begin{bmatrix}
-\dot{q}_1\\
-\dot{q}_2
-\end{bmatrix}
-$$
+$$\dot{\mathbf{q}} = \begin{bmatrix} \dot{q}_1\\ \dot{q}_2 \end{bmatrix}$$
 
 可以通过以下代码验证：
 
@@ -736,16 +714,7 @@ $$
 
 第二摆杆末端位置可以表示为第一摆杆末端位置与第二摆杆方向向量之和：
 
-$$
-\mathbf{p}_2
-=
-\mathbf{p}_1+
-\begin{bmatrix}
-L_2\sin\theta_2\\
-0\\
--L_2\cos\theta_2
-\end{bmatrix}
-$$
+$$\mathbf{p}_2 = \mathbf{p}_1+ \begin{bmatrix} L_2\sin\theta_2\\ 0\\ -L_2\cos\theta_2 \end{bmatrix}$$
 
 展开后得到：
 
@@ -827,15 +796,7 @@ $$
 
 对应的齐次变换关系为：
 
-$$
-\boxed{
-\mathbf{T}_{WE}
-=
-\mathbf{T}_{WB_1}
-\mathbf{T}_{B_1B_2}
-\mathbf{T}_{B_2E}
-}
-$$
+$$\boxed{ \mathbf{T}_{WE} = \mathbf{T}_{WB_1} \mathbf{T}_{B_1B_2} \mathbf{T}_{B_2E} }$$
 
 其中：
 
@@ -847,14 +808,7 @@ $$
 
 对于具有 N 个关节的串联机器人，可以进一步推广为：
 
-$$
-\mathbf{T}_{WE}
-=
-\mathbf{T}_{WB_0}
-\prod_{i=1}^{N}
-\mathbf{T}_{B_{i-1}B_i}(q_i)
-\mathbf{T}_{B_NE}
-$$
+$$\mathbf{T}_{WE} = \mathbf{T}_{WB_0} \prod_{i=1}^{N} \mathbf{T}_{B_{i-1}B_i}(q_i) \mathbf{T}_{B_NE}$$
 
 MuJoCo 会根据 body 层级和 joint 状态自动完成这些变换。
 
@@ -898,27 +852,11 @@ MuJoCo 会根据 body 层级和 joint 状态自动完成这些变换。
 
 定义：
 
-$$
-\boldsymbol{\theta}
-=
-\begin{bmatrix}
-\theta_1\\
-\theta_2
-\end{bmatrix}
-$$
+$$\boldsymbol{\theta} = \begin{bmatrix} \theta_1\\ \theta_2 \end{bmatrix}$$
 
 其质量矩阵为：
 
-$$
-\mathbf{M}(\boldsymbol{\theta})
-=
-\begin{bmatrix}
-(m_1+m_2)L_1^2 &
-m_2L_1L_2\cos(\theta_1-\theta_2)\\
-m_2L_1L_2\cos(\theta_1-\theta_2) &
-m_2L_2^2
-\end{bmatrix}
-$$
+$$\mathbf{M}(\boldsymbol{\theta}) = \begin{bmatrix} (m_1+m_2)L_1^2 & m_2L_1L_2\cos(\theta_1-\theta_2)\\ m_2L_1L_2\cos(\theta_1-\theta_2) & m_2L_2^2 \end{bmatrix}$$
 
 与单摆不同，这里不再只有一个标量转动惯量，而是出现了一个二维质量矩阵。
 
@@ -930,19 +868,7 @@ $$
 
 对于多关节机器人，可以使用以下形式描述动力学：
 
-$$
-\boxed{
-\mathbf{M}(\mathbf{q})\ddot{\mathbf{q}}
-+
-\mathbf{C}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}}
-+
-\mathbf{g}(\mathbf{q})
-+
-\mathbf{D}\dot{\mathbf{q}}
-=
-\boldsymbol{\tau}
-}
-$$
+$$\boxed{ \mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) + \mathbf{D}\dot{\mathbf{q}} = \boldsymbol{\tau} }$$
 
 其中：
 
@@ -1512,12 +1438,7 @@ for configuration in configurations:
 
 对于黏性关节阻尼，系统机械能的耗散率为：
 
-$$
-\frac{dE}{dt}
-=
--b_1\dot{q}_1^2
--b_2\dot{q}_2^2
-$$
+$$\frac{dE}{dt} = -b_1\dot{q}_1^2 -b_2\dot{q}_2^2$$
 
 即使只有一个关节具有阻尼，由于两个刚体之间存在动力学耦合，整个系统的能量也可能逐渐减少。
 
@@ -1817,14 +1738,7 @@ End Effector
 
 其控制输入可以表示为：
 
-$$
-\boldsymbol{\tau}
-=
-\begin{bmatrix}
-\tau_1\\
-\tau_2
-\end{bmatrix}
-$$
+$$\boldsymbol{\tau} = \begin{bmatrix} \tau_1\\ \tau_2 \end{bmatrix}$$
 
 通过合理控制两个关节的力矩，可以改变机械系统的运动轨迹。
 
@@ -1891,23 +1805,11 @@ $$
 
 定义每个关键点的运动为：
 
-$$
-\Delta\mathbf{p}_{i,t}
-=
-\mathbf{p}_{i,t+1}
--
-\mathbf{p}_{i,t}
-$$
+$$\Delta\mathbf{p}_{i,t} = \mathbf{p}_{i,t+1} - \mathbf{p}_{i,t}$$
 
 则下一时刻的关键点位置为：
 
-$$
-\mathbf{p}_{i,t+1}
-=
-\mathbf{p}_{i,t}
-+
-\Delta\mathbf{p}_{i,t}
-$$
+$$\mathbf{p}_{i,t+1} = \mathbf{p}_{i,t} + \Delta\mathbf{p}_{i,t}$$
 
 对于固定支点：
 
@@ -1921,36 +1823,15 @@ $$
 
 如果使用神经网络预测下一时刻关键点，可以构建边长一致性损失：
 
-$$
-\mathcal{L}_{geo}
-=
-\sum_{(i,j)\in\mathcal{E}}
-\left(
-\|\hat{\mathbf{p}}_{i,t+1}
--\hat{\mathbf{p}}_{j,t+1}\|_2
--L_{ij}
-\right)^2
-$$
+$$\mathcal{L}_{geo} = \sum_{(i,j)\in\mathcal{E}} \left( \|\hat{\mathbf{p}}_{i,t+1} -\hat{\mathbf{p}}_{j,t+1}\|_2 -L_{ij} \right)^2$$
 
 同时可以构建关键点预测损失：
 
-$$
-\mathcal{L}_{pred}
-=
-\sum_i
-\|\hat{\mathbf{p}}_{i,t+1}
--\mathbf{p}_{i,t+1}\|_2^2
-$$
+$$\mathcal{L}_{pred} = \sum_i \|\hat{\mathbf{p}}_{i,t+1} -\mathbf{p}_{i,t+1}\|_2^2$$
 
 组合得到：
 
-$$
-\mathcal{L}
-=
-\mathcal{L}_{pred}
-+
-\lambda_{geo}\mathcal{L}_{geo}
-$$
+$$\mathcal{L} = \mathcal{L}_{pred} + \lambda_{geo}\mathcal{L}_{geo}$$
 
 不过，边长一致性只能保证部分几何约束，不能保证预测结果满足真实动力学。
 

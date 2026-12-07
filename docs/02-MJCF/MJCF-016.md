@@ -1272,19 +1272,11 @@ range="min max"
 
 对于一个启用了限位的旋转关节，可以将其基本几何与运动约束抽象为：
 
-$$
-J_{\mathrm{hinge}}
-=
-(\mathbf{c},\hat{\mathbf{a}},q_{\min},q_{\max})
-$$
+$$J_{\mathrm{hinge}} = (\mathbf{c},\hat{\mathbf{a}},q_{\min},q_{\max})$$
 
 对于滑动关节：
 
-$$
-J_{\mathrm{slide}}
-=
-(\hat{\mathbf{a}},q_{\min},q_{\max})
-$$
+$$J_{\mathrm{slide}} = (\hat{\mathbf{a}},q_{\min},q_{\max})$$
 
 其中：
 

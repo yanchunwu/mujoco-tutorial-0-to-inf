@@ -479,16 +479,7 @@ $$
 
 整体质心为：
 
-$$
-\mathbf{c}
-=
-\frac{
-m_b\mathbf{c}_b+
-m_h\mathbf{c}_h
-}{
-m_b+m_h
-}
-$$
+$$\mathbf{c} = \frac{ m_b\mathbf{c}_b+ m_h\mathbf{c}_h }{ m_b+m_h }$$
 
 计算得到：
 
@@ -1223,24 +1214,11 @@ $$
 
 设马克杯在世界坐标系中的位姿为：
 
-$$
-{}^W\mathbf{T}_B(t)
-=
-\begin{bmatrix}
-\mathbf{R}(t)&\mathbf{t}(t)\\
-0&1
-\end{bmatrix}
-$$
+$${}^W\mathbf{T}_B(t) = \begin{bmatrix} \mathbf{R}(t)&\mathbf{t}(t)\\ 0&1 \end{bmatrix}$$
 
 则该关键点在世界坐标系中的位置为：
 
-$$
-{}^W\mathbf{p}_i(t)
-=
-\mathbf{R}(t){}^B\mathbf{p}_i
-+
-\mathbf{t}(t)
-$$
+$${}^W\mathbf{p}_i(t) = \mathbf{R}(t){}^B\mathbf{p}_i + \mathbf{t}(t)$$
 
 MuJoCo 已经自动完成了这一坐标变换。
 
@@ -1399,14 +1377,7 @@ $$
 
 例如，杯口中心与杯底中心之间的距离为：
 
-$$
-d=
-\left\|
-\mathbf{p}_{top}
--
-\mathbf{p}_{bottom}
-\right\|_2
-$$
+$$d= \left\| \mathbf{p}_{top} - \mathbf{p}_{bottom} \right\|_2$$
 
 理论上：
 
@@ -1476,34 +1447,15 @@ print("Rigid consistency error:", max_error)
 
 定义物体在时刻 t 的状态：
 
-$$
-\mathbf{P}_t
-=
-\{
-\mathbf{p}_{t,1},
-\mathbf{p}_{t,2},
-\ldots,
-\mathbf{p}_{t,K}
-\}
-$$
+$$\mathbf{P}_t = \{ \mathbf{p}_{t,1}, \mathbf{p}_{t,2}, \ldots, \mathbf{p}_{t,K} \}$$
 
 对于刚体运动，可以进一步定义 Point Flow：
 
-$$
-\Delta\mathbf{P}_t
-=
-\mathbf{P}_{t+1}-\mathbf{P}_t
-$$
+$$\Delta\mathbf{P}_t = \mathbf{P}_{t+1}-\mathbf{P}_t$$
 
 其中每个关键点的运动为：
 
-$$
-\Delta\mathbf{p}_{t,i}
-=
-\mathbf{p}_{t+1,i}
--
-\mathbf{p}_{t,i}
-$$
+$$\Delta\mathbf{p}_{t,i} = \mathbf{p}_{t+1,i} - \mathbf{p}_{t,i}$$
 
 因此，MuJoCo 不仅能够提供传统的刚体位姿和机器人关节状态，还能够提供结构化的物体三维运动表示。
 
@@ -1520,11 +1472,7 @@ flowchart LR
 
 对于后续机器人学习任务，可以进一步研究：
 
-$$
-\mathbf{P}_{t+1}
-=
-f_\theta(\mathbf{P}_t,\mathbf{a}_t)
-$$
+$$\mathbf{P}_{t+1} = f_\theta(\mathbf{P}_t,\mathbf{a}_t)$$
 
 其中：
 
@@ -1745,18 +1693,7 @@ euler="0 30 0"
 
 可以将其概念性地表示为：
 
-$$
-\mathcal{O}
-=
-(
-\mathcal{F},
-\mathcal{G}_v,
-\mathcal{G}_c,
-\mathcal{I},
-\mathcal{M},
-\mathcal{K}
-)
-$$
+$$\mathcal{O} = ( \mathcal{F}, \mathcal{G}_v, \mathcal{G}_c, \mathcal{I}, \mathcal{M}, \mathcal{K} )$$
 
 其中：
 

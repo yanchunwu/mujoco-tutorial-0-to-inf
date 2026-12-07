@@ -319,11 +319,7 @@ $$
 
 对于没有倾斜或者已经确定竖直半范围的物体，可以使用统一公式：
 
-$$
-z_{\mathrm{object}}
-=
-z_{\mathrm{surface}}+h_z
-$$
+$$z_{\mathrm{object}} = z_{\mathrm{surface}}+h_z$$
 
 其中，$h_z$ 表示物体在世界 Z 轴方向上的几何半范围。
 

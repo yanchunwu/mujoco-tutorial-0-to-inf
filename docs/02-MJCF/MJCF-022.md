@@ -128,23 +128,11 @@ $$
 
 对于由多个离散质量组成的系统，其质心可以表示为：
 
-$$
-\boxed{
-\mathbf{c}
-=
-\frac{\sum_{i=1}^{N}m_i\mathbf{p}_i}
-{\sum_{i=1}^{N}m_i}
-}
-$$
+$$\boxed{ \mathbf{c} = \frac{\sum_{i=1}^{N}m_i\mathbf{p}_i} {\sum_{i=1}^{N}m_i} }$$
 
 对于连续质量分布的物体：
 
-$$
-\mathbf{c}
-=
-\frac{1}{m}
-\int_V \mathbf{p}\rho(\mathbf{p})\,dV
-$$
+$$\mathbf{c} = \frac{1}{m} \int_V \mathbf{p}\rho(\mathbf{p})\,dV$$
 
 ### 4.1 均匀物体的质心
 
@@ -274,11 +262,7 @@ $$
 
 其转动惯量为：
 
-$$
-I_x=I_y=I_z
-=
-\frac{2}{5}\times1\times0.1^2
-$$
+$$I_x=I_y=I_z = \frac{2}{5}\times1\times0.1^2$$
 
 即：
 
@@ -447,15 +431,7 @@ $$
 
 通常使用一个 3 × 3 的矩阵描述刚体的惯性属性：
 
-$$
-\mathbf{I}
-=
-\begin{bmatrix}
-I_{xx} & I_{xy} & I_{xz}\\
-I_{xy} & I_{yy} & I_{yz}\\
-I_{xz} & I_{yz} & I_{zz}
-\end{bmatrix}
-$$
+$$\mathbf{I} = \begin{bmatrix} I_{xx} & I_{xy} & I_{xz}\\ I_{xy} & I_{yy} & I_{yz}\\ I_{xz} & I_{yz} & I_{zz} \end{bmatrix}$$
 
 该矩阵称为惯性张量（Inertia Tensor）。
 
@@ -463,17 +439,7 @@ $$
 
 其一般定义为：
 
-$$
-\mathbf{I}
-=
-\int
-\left(
-\|\mathbf{r}\|^2\mathbf{E}
--
-\mathbf{r}\mathbf{r}^{T}
-\right)
-dm
-$$
+$$\mathbf{I} = \int \left( \|\mathbf{r}\|^2\mathbf{E} - \mathbf{r}\mathbf{r}^{T} \right) dm$$
 
 其中：
 
@@ -490,15 +456,7 @@ $$
 
 在一般三维刚体动力学中，力矩与角速度、角加速度之间的关系为：
 
-$$
-\boldsymbol{\tau}
-=
-\mathbf{I}\dot{\boldsymbol{\omega}}
-+
-\boldsymbol{\omega}
-\times
-(\mathbf{I}\boldsymbol{\omega})
-$$
+$$\boldsymbol{\tau} = \mathbf{I}\dot{\boldsymbol{\omega}} + \boldsymbol{\omega} \times (\mathbf{I}\boldsymbol{\omega})$$
 
 这里假设惯性张量和相关向量均在随刚体旋转的坐标系中表达，力矩以质心为参考点。
 
@@ -510,38 +468,18 @@ $$
 
 惯性张量是一个实对称矩阵，因此可以通过特征值分解表示为：
 
-$$
-\mathbf{I}
-=
-\mathbf{R}
-\boldsymbol{\Lambda}
-\mathbf{R}^{T}
-$$
+$$\mathbf{I} = \mathbf{R} \boldsymbol{\Lambda} \mathbf{R}^{T}$$
 
 其中：
 
-$$
-\boldsymbol{\Lambda}
-=
-\begin{bmatrix}
-I_1&0&0\\
-0&I_2&0\\
-0&0&I_3
-\end{bmatrix}
-$$
+$$\boldsymbol{\Lambda} = \begin{bmatrix} I_1&0&0\\ 0&I_2&0\\ 0&0&I_3 \end{bmatrix}$$
 
 - I1、I2、I3：主转动惯量。
 - R：由主惯性轴构成的旋转矩阵。
 
 如果选择一个坐标系，使其三个坐标轴分别与主惯性轴对齐，那么惯性张量就可以表示为对角矩阵。
 
-$$
-\boxed{
-\mathbf{I}_{principal}
-=
-\operatorname{diag}(I_1,I_2,I_3)
-}
-$$
+$$\boxed{ \mathbf{I}_{principal} = \operatorname{diag}(I_1,I_2,I_3) }$$
 
 这也是 MuJoCo 使用 `diaginertia` 描述刚体惯性的基础。
 
@@ -594,14 +532,7 @@ $$
 
 惯性坐标系相对于刚体坐标系的变换可以表示为：
 
-$$
-{}^B\mathbf{T}_I
-=
-\begin{bmatrix}
-{}^B\mathbf{R}_I & {}^B\mathbf{c}\\
-0&1
-\end{bmatrix}
-$$
+$${}^B\mathbf{T}_I = \begin{bmatrix} {}^B\mathbf{R}_I & {}^B\mathbf{c}\\ 0&1 \end{bmatrix}$$
 
 其中：
 
@@ -610,25 +541,11 @@ $$
 
 如果已知刚体在世界坐标系中的位姿，则惯性坐标系的世界位姿为：
 
-$$
-\boxed{
-{}^W\mathbf{T}_I
-=
-{}^W\mathbf{T}_B
-{}^B\mathbf{T}_I
-}
-$$
+$$\boxed{ {}^W\mathbf{T}_I = {}^W\mathbf{T}_B {}^B\mathbf{T}_I }$$
 
 特别地，世界坐标系中的质心位置为：
 
-$$
-{}^W\mathbf{c}
-=
-{}^W\mathbf{R}_B
-{}^B\mathbf{c}
-+
-{}^W\mathbf{p}_B
-$$
+$${}^W\mathbf{c} = {}^W\mathbf{R}_B {}^B\mathbf{c} + {}^W\mathbf{p}_B$$
 
 需要特别注意：
 
@@ -775,15 +692,7 @@ $$
 
 在刚体坐标系下，惯性张量可以表示为：
 
-$$
-\boxed{
-\mathbf{I}_B
-=
-{}^B\mathbf{R}_I
-\mathbf{I}_I
-({}^B\mathbf{R}_I)^T
-}
-$$
+$$\boxed{ \mathbf{I}_B = {}^B\mathbf{R}_I \mathbf{I}_I ({}^B\mathbf{R}_I)^T }$$
 
 这说明，即使三个主转动惯量保持不变，改变主惯性轴的方向也可能改变刚体绕指定方向旋转时的动力学响应。
 
@@ -881,11 +790,7 @@ $$
 \mathbf{c}=(0,0,0)
 $$
 
-$$
-\mathbf{I}
-=
-\operatorname{diag}(0.004,0.004,0.004)
-$$
+$$\mathbf{I} = \operatorname{diag}(0.004,0.004,0.004)$$
 
 因此，在默认惯性推断规则下，以下两种模型具有相同的质量和惯性。
 
@@ -1000,20 +905,7 @@ $$
 
 对于完整惯性张量，平行轴定理可以表示为：
 
-$$
-\boxed{
-\mathbf{I}_p
-=
-\mathbf{I}_c
-+
-m
-\left(
-\|\mathbf{d}\|^2\mathbf{E}
--
-\mathbf{d}\mathbf{d}^{T}
-\right)
-}
-$$
+$$\boxed{ \mathbf{I}_p = \mathbf{I}_c + m \left( \|\mathbf{d}\|^2\mathbf{E} - \mathbf{d}\mathbf{d}^{T} \right) }$$
 
 其中 d 为参考点与质心之间的位移向量，两个惯性张量需要在方向一致的坐标轴下表达。
 
@@ -1050,11 +942,7 @@ $$
 
 然后计算刚体质心：
 
-$$
-\mathbf{c}
-=
-\frac{\sum_i m_i\mathbf{c}_i}{m}
-$$
+$$\mathbf{c} = \frac{\sum_i m_i\mathbf{c}_i}{m}$$
 
 定义每个几何体相对于刚体质心的偏移：
 
@@ -1064,23 +952,7 @@ $$
 
 最终，整个刚体在其质心处、以刚体坐标轴表达的惯性张量为：
 
-$$
-\boxed{
-\mathbf{I}
-=
-\sum_{i=1}^{N}
-\left[
-\mathbf{R}_i\mathbf{I}_i\mathbf{R}_i^T
-+
-m_i
-\left(
-\|\mathbf{d}_i\|^2\mathbf{E}
--
-\mathbf{d}_i\mathbf{d}_i^T
-\right)
-\right]
-}
-$$
+$$\boxed{ \mathbf{I} = \sum_{i=1}^{N} \left[ \mathbf{R}_i\mathbf{I}_i\mathbf{R}_i^T + m_i \left( \|\mathbf{d}_i\|^2\mathbf{E} - \mathbf{d}_i\mathbf{d}_i^T \right) \right] }$$
 
 这个公式实际上包含两个步骤：
 
@@ -1537,12 +1409,7 @@ print(I_world)
 
 根据长方体转动惯量公式：
 
-$$
-I_x
-=
-\frac{1.2}{12}
-(0.08^2+0.06^2)
-$$
+$$I_x = \frac{1.2}{12} (0.08^2+0.06^2)$$
 
 得到：
 
@@ -1600,19 +1467,11 @@ $$
 
 根据平行轴定理：
 
-$$
-I_{joint}
-=
-I_y+md^2
-$$
+$$I_{joint} = I_y+md^2$$
 
 即：
 
-$$
-I_{joint}
-=
-0.01636+1.2\times0.2^2
-$$
+$$I_{joint} = 0.01636+1.2\times0.2^2$$
 
 得到：
 
@@ -1685,11 +1544,7 @@ MuJoCo 提供了 compiler 的 `balanceinertia` 等相关配置，但不建议将
 
 一个刚体的基础惯性属性可以表示为：
 
-$$
-\boldsymbol{\theta}_{inertial}
-=
-(m,\mathbf{c},\mathbf{I})
-$$
+$$\boldsymbol{\theta}_{inertial} = (m,\mathbf{c},\mathbf{I})$$
 
 其中：
 
@@ -1699,22 +1554,7 @@ $$
 
 如果使用对称惯性张量的六个独立元素进行表示，那么刚体的基础惯性参数可以写成一个十维参数向量：
 
-$$
-\boldsymbol{\theta}
-=
-\begin{bmatrix}
-m&
-c_x&
-c_y&
-c_z&
-I_{xx}&
-I_{yy}&
-I_{zz}&
-I_{xy}&
-I_{xz}&
-I_{yz}
-\end{bmatrix}^{T}
-$$
+$$\boldsymbol{\theta} = \begin{bmatrix} m& c_x& c_y& c_z& I_{xx}& I_{yy}& I_{zz}& I_{xy}& I_{xz}& I_{yz} \end{bmatrix}^{T}$$
 
 这是刚体惯性参数的一种直接表达方式。
 
@@ -1766,32 +1606,17 @@ flowchart TD
 
 对于基于关键点的机器人操作系统，可以使用一个点集描述物体的几何结构：
 
-$$
-\mathcal{P}
-=
-\{\mathbf{p}_1,\mathbf{p}_2,\ldots,\mathbf{p}_N\}
-$$
+$$\mathcal{P} = \{\mathbf{p}_1,\mathbf{p}_2,\ldots,\mathbf{p}_N\}$$
 
 但是，几何关键点本身并不能唯一确定物体的惯性属性。
 
 可以进一步将刚体表示为：
 
-$$
-\boxed{
-\mathcal{O}
-=
-(\mathcal{P},m,\mathbf{c},\mathbf{I})
-}
-$$
+$$\boxed{ \mathcal{O} = (\mathcal{P},m,\mathbf{c},\mathbf{I}) }$$
 
 如果已知作用在物体上的外力及其作用点，可以计算相对于质心的力矩：
 
-$$
-\boldsymbol{\tau}
-=
-(\mathbf{p}_{contact}-\mathbf{c})
-\times\mathbf{F}
-$$
+$$\boldsymbol{\tau} = (\mathbf{p}_{contact}-\mathbf{c}) \times\mathbf{F}$$
 
 其中：
 
@@ -2098,11 +1923,7 @@ inertial 的 mass 则直接描述整个刚体的质量。
 
 例如：
 
-$$
-1\ \mathrm{kg\cdot mm^2}
-=
-10^{-6}\ \mathrm{kg\cdot m^2}
-$$
+$$1\ \mathrm{kg\cdot mm^2} = 10^{-6}\ \mathrm{kg\cdot m^2}$$
 
 ## 26. 本节总结
 
@@ -2167,13 +1988,7 @@ $$
 
 以及惯性张量的坐标变换：
 
-$$
-\boxed{
-\mathbf{I}_B
-=
-\mathbf{R}\mathbf{I}_I\mathbf{R}^{T}
-}
-$$
+$$\boxed{ \mathbf{I}_B = \mathbf{R}\mathbf{I}_I\mathbf{R}^{T} }$$
 
 至此，我们已经能够通过以下三个核心物理知识描述刚体的基础惯性属性。
 

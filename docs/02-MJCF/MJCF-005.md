@@ -455,35 +455,12 @@ $$
 表示 geom 相对于所属 body 坐标系的位置。
 
 这在个没有旋转的简单示例中，球体的世界坐标为：
-$$
-\mathbf{p}_{world}
-=
-\mathbf{p}_{body}
-+
-\mathbf{p}_{local}
-$$
+
+$$\mathbf{p}_{world} = \mathbf{p}_{body} + \mathbf{p}_{local}$$
 
 即：
 
-$$
-\begin{bmatrix}
-0.5\\
-0\\
-0.3
-\end{bmatrix}
-=
-\begin{bmatrix}
-0.5\\
-0\\
-0
-\end{bmatrix}
-+
-\begin{bmatrix}
-0\\
-0\\
-0.3
-\end{bmatrix}
-$$
+$$\begin{bmatrix} 0.5\\ 0\\ 0.3 \end{bmatrix} = \begin{bmatrix} 0.5\\ 0\\ 0 \end{bmatrix} + \begin{bmatrix} 0\\ 0\\ 0.3 \end{bmatrix}$$
 
 因此，两个示例中的球体最终具有相同的世界位置。
 
@@ -521,14 +498,7 @@ $$
 
 更加一般的坐标变换关系为：
 
-$$
-\mathbf{p}_{world}
-=
-\mathbf{R}_{world,body}
-\mathbf{p}_{local}
-+
-\mathbf{t}_{world,body}
-$$
+$$\mathbf{p}_{world} = \mathbf{R}_{world,body} \mathbf{p}_{local} + \mathbf{t}_{world,body}$$
 
 其中：
 

@@ -366,14 +366,7 @@ $$
 
 椭球体的数学表达式为：
 
-$$
-\frac{x^2}{a^2}
-+
-\frac{y^2}{b^2}
-+
-\frac{z^2}{c^2}
-=1
-$$
+$$\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} =1$$
 
 例如：
 
@@ -540,13 +533,7 @@ $$
 
 对于默认朝向下的基本几何体，如果希望将其放置在高度为 z_surface 的水平表面上，则：
 
-$$
-z_{\mathrm{center}}
-=
-z_{\mathrm{surface}}
-+
-h_z
-$$
+$$z_{\mathrm{center}} = z_{\mathrm{surface}} + h_z$$
 
 其中 h_z 表示几何体中心到其底部的竖直距离。
 
@@ -707,21 +694,7 @@ python main.py
 
 因此：
 
-$$
-\mathbf{s}_{table}
-=
-\begin{bmatrix}
-1.6/2\\
-0.8/2\\
-0.04/2
-\end{bmatrix}
-=
-\begin{bmatrix}
-0.8\\
-0.4\\
-0.02
-\end{bmatrix}
-$$
+$$\mathbf{s}_{table} = \begin{bmatrix} 1.6/2\\ 0.8/2\\ 0.04/2 \end{bmatrix} = \begin{bmatrix} 0.8\\ 0.4\\ 0.02 \end{bmatrix}$$
 
 对应代码为：
 
@@ -762,15 +735,7 @@ $$
 
 桌腿的半尺寸为：
 
-$$
-\mathbf{s}_{leg}
-=
-\begin{bmatrix}
-0.025\\
-0.025\\
-0.35
-\end{bmatrix}
-$$
+$$\mathbf{s}_{leg} = \begin{bmatrix} 0.025\\ 0.025\\ 0.35 \end{bmatrix}$$
 
 因此：
 

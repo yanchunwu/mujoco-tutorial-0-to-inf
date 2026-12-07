@@ -104,15 +104,7 @@
 
 可以将一个仿真物体抽象为：
 
-$$
-\mathcal{O}
-=
-\left(
-\mathcal{G}_{visual},
-\mathcal{G}_{collision},
-\mathcal{I}
-\right)
-$$
+$$\mathcal{O} = \left( \mathcal{G}_{visual}, \mathcal{G}_{collision}, \mathcal{I} \right)$$
 
 其中：
 
@@ -516,32 +508,17 @@ $$
 
 那么视觉体的世界位姿为：
 
-$$
-{}^W\mathbf{T}_V
-=
-{}^W\mathbf{T}_B
-{}^B\mathbf{T}_V
-$$
+$${}^W\mathbf{T}_V = {}^W\mathbf{T}_B {}^B\mathbf{T}_V$$
 
 碰撞体的世界位姿为：
 
-$$
-{}^W\mathbf{T}_C
-=
-{}^W\mathbf{T}_B
-{}^B\mathbf{T}_C
-$$
+$${}^W\mathbf{T}_C = {}^W\mathbf{T}_B {}^B\mathbf{T}_C$$
 
 两个几何体共享同一个刚体运动。
 
 因此，它们之间的相对位姿保持不变：
 
-$$
-{}^V\mathbf{T}_C
-=
-({}^B\mathbf{T}_V)^{-1}
-{}^B\mathbf{T}_C
-$$
+$${}^V\mathbf{T}_C = ({}^B\mathbf{T}_V)^{-1} {}^B\mathbf{T}_C$$
 
 这也是为什么我们不需要分别跟踪视觉模型和碰撞模型。
 
@@ -738,11 +715,7 @@ $$
 
 均匀实心立方体绕质心的转动惯量为：
 
-$$
-I_x=I_y=I_z
-=
-\frac{1}{6}ma^2
-$$
+$$I_x=I_y=I_z = \frac{1}{6}ma^2$$
 
 代入数值：
 
@@ -788,12 +761,7 @@ flowchart TD
 
 从几何角度，可以将复合碰撞体表示为多个几何区域的并集：
 
-$$
-\mathcal{G}_{collision}
-=
-\bigcup_{i=1}^{N}
-\mathcal{G}_i
-$$
+$$\mathcal{G}_{collision} = \bigcup_{i=1}^{N} \mathcal{G}_i$$
 
 在 MuJoCo 中，这些 geom 仍然是独立的碰撞几何体，但由于属于同一个 body，它们共同描述该刚体的物理边界。
 
@@ -1074,16 +1042,7 @@ $$
 
 可以将碰撞模型选择抽象为一个任务相关的优化问题：
 
-$$
-\mathcal{G}_{collision}^{*}
-=
-\arg\min_{\mathcal{G}}
-\left[
-\lambda_1 E_{task}(\mathcal{G})
-+
-\lambda_2 C_{compute}(\mathcal{G})
-\right]
-$$
+$$\mathcal{G}_{collision}^{*} = \arg\min_{\mathcal{G}} \left[ \lambda_1 E_{task}(\mathcal{G}) + \lambda_2 C_{compute}(\mathcal{G}) \right]$$
 
 其中：
 
@@ -1330,18 +1289,7 @@ group="1"
 
 一个完整的机器人操作物体可以抽象为：
 
-$$
-\boxed{
-\mathcal{O}
-=
-\left(
-\mathcal{G}_{visual},
-\mathcal{G}_{collision},
-\mathcal{I},
-\mathcal{K}
-\right)
-}
-$$
+$$\boxed{ \mathcal{O} = \left( \mathcal{G}_{visual}, \mathcal{G}_{collision}, \mathcal{I}, \mathcal{K} \right) }$$
 
 其中：
 

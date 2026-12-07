@@ -322,15 +322,7 @@ collision_allowed = (
 
 即：
 
-$$
-\boxed{
-\mathcal{C}(A,B)
-=
-[(T_A\mathbin{\&}C_B)\neq0]
-\lor
-[(T_B\mathbin{\&}C_A)\neq0]
-}
-$$
+$$\boxed{ \mathcal{C}(A,B) = [(T_A\mathbin{\&}C_B)\neq0] \lor [(T_B\mathbin{\&}C_A)\neq0] }$$
 
 这里的 OR 非常重要。
 
@@ -1203,31 +1195,15 @@ def is_bitmask_compatible(model, geom_a, geom_b):
 
 对于一个机器人仿真环境，可以将所有几何体表示为节点集合：
 
-$$
-\mathcal{V}
-=
-\{g_1,g_2,\ldots,g_N\}
-$$
+$$\mathcal{V} = \{g_1,g_2,\ldots,g_N\}$$
 
 将通过指定碰撞规则的几何体对表示为边集合：
 
-$$
-\mathcal{E}_{allowed}
-=
-\{
-(g_i,g_j)
-\mid
-\mathcal{C}_{ij}=1
-\}
-$$
+$$\mathcal{E}_{allowed} = \{ (g_i,g_j) \mid \mathcal{C}_{ij}=1 \}$$
 
 从而得到一个允许碰撞关系图：
 
-$$
-\mathcal{G}_{allowed}
-=
-(\mathcal{V},\mathcal{E}_{allowed})
-$$
+$$\mathcal{G}_{allowed} = (\mathcal{V},\mathcal{E}_{allowed})$$
 
 例如：
 
@@ -1252,11 +1228,7 @@ flowchart LR
 
 可以表示为：
 
-$$
-\mathcal{G}_{contact}(t)
-=
-(\mathcal{V},\mathcal{E}_{contact}(t))
-$$
+$$\mathcal{G}_{contact}(t) = (\mathcal{V},\mathcal{E}_{contact}(t))$$
 
 如果允许碰撞关系图已经包含所有过滤规则和显式接触对，那么：
 

@@ -694,11 +694,7 @@ MuJoCo 会通过相应的旋转运动学关系，将角速度积分为新的四�
 
 对于只有一个球形关节的简单刚体，其相对于父刚体的旋转关系可以表示为：
 
-$$
-\mathbf{R}
-=
-\mathbf{R}_0\mathbf{R}(\mathbf{q})
-$$
+$$\mathbf{R} = \mathbf{R}_0\mathbf{R}(\mathbf{q})$$
 
 其中：
 

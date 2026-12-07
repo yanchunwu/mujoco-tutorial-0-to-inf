@@ -177,11 +177,7 @@ $$
 
 该点对应的纹理颜色为：
 
-$$
-\mathbf{C}(\mathbf{p})
-=
-\mathcal{T}(\phi(\mathbf{p}))
-$$
+$$\mathbf{C}(\mathbf{p}) = \mathcal{T}(\phi(\mathbf{p}))$$
 
 这里得到的是基础纹理颜色，最终渲染颜色还会受到材质、光照等因素的影响。
 
@@ -1246,17 +1242,7 @@ $$
 
 则 RGB 观测可以表示为：
 
-$$
-o_t^{\mathrm{RGB}}
-=
-\mathcal{R}
-(
-s_t,
-\theta_{\mathrm{tex}},
-\theta_{\mathrm{cam}},
-\theta_{\mathrm{light}}
-)
-$$
+$$o_t^{\mathrm{RGB}} = \mathcal{R} ( s_t, \theta_{\mathrm{tex}}, \theta_{\mathrm{cam}}, \theta_{\mathrm{light}} )$$
 
 其中 R 表示渲染过程。
 

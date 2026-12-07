@@ -1231,12 +1231,7 @@ $$
 
 则光源在世界坐标系中的位置为：
 
-$$
-{}^W\mathbf{p}_l=
-{}^W\mathbf{R}_B{}^B\mathbf{p}_l
-+
-{}^W\mathbf{t}_B
-$$
+$${}^W\mathbf{p}_l= {}^W\mathbf{R}_B{}^B\mathbf{p}_l + {}^W\mathbf{t}_B$$
 
 ### 18.2 光源的方向变换
 
@@ -1952,12 +1947,7 @@ castshadow="false"
 
 检查 dir 是否按照以下关系计算：
 
-$$
-\mathbf{d}=
-\mathbf{p}_{target}
--
-\mathbf{p}_{light}
-$$
+$$\mathbf{d}= \mathbf{p}_{target} - \mathbf{p}_{light}$$
 
 同时检查光源和目标位置是否处于同一个坐标系中。
 

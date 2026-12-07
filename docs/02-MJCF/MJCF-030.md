@@ -1363,11 +1363,7 @@ shininess 与 roughness 在视觉趋势上通常具有相反的关系。
 
 例如：
 
-$$
-\mathrm{roughness}
-=
-1-\mathrm{shininess}
-$$
+$$\mathrm{roughness} = 1-\mathrm{shininess}$$
 
 只能作为某些应用中的粗略启发式关系，不能作为严格的物理转换公式。
 

@@ -239,15 +239,7 @@ MuJoCo 支持四种基本关节类型。
 
 则旋转轴经过刚体局部坐标：
 
-$$
-\mathbf{p}_{joint}
-=
-\begin{bmatrix}
-0.2\\
-0\\
-0
-\end{bmatrix}
-$$
+$$\mathbf{p}_{joint} = \begin{bmatrix} 0.2\\ 0\\ 0 \end{bmatrix}$$
 
 关节锚点的变化会改变刚体旋转时的空间运动轨迹。
 
@@ -501,20 +493,11 @@ $$
 
 那么重力相对于关节锚点产生的力矩为：
 
-$$
-\boldsymbol{\tau}
-=
-\mathbf{r}\times\mathbf{F}_g
-$$
+$$\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F}_g$$
 
 对于旋转关节，真正驱动该关节运动的是力矩在关节轴方向上的分量：
 
-$$
-\tau_{joint}
-=
-\mathbf{a}^{T}
-\boldsymbol{\tau}
-$$
+$$\tau_{joint} = \mathbf{a}^{T} \boldsymbol{\tau}$$
 
 其中，$\mathbf{a}$ 为单位关节轴方向。
 
@@ -528,51 +511,19 @@ $$
 
 因此，初始时刻：
 
-$$
-\mathbf{r}
-=
-\begin{bmatrix}
-0.2\\
-0\\
-0
-\end{bmatrix}
-$$
+$$\mathbf{r} = \begin{bmatrix} 0.2\\ 0\\ 0 \end{bmatrix}$$
 
 重力方向为：
 
-$$
-\mathbf{F}_g
-=
-\begin{bmatrix}
-0\\
-0\\
--mg
-\end{bmatrix}
-$$
+$$\mathbf{F}_g = \begin{bmatrix} 0\\ 0\\ -mg \end{bmatrix}$$
 
 计算力矩：
 
-$$
-\boldsymbol{\tau}
-=
-\begin{bmatrix}
-0\\
-0.2mg\\
-0
-\end{bmatrix}
-$$
+$$\boldsymbol{\tau} = \begin{bmatrix} 0\\ 0.2mg\\ 0 \end{bmatrix}$$
 
 由于旋转关节的轴方向为：
 
-$$
-\mathbf{a}
-=
-\begin{bmatrix}
-0\\
-1\\
-0
-\end{bmatrix}
-$$
+$$\mathbf{a} = \begin{bmatrix} 0\\ 1\\ 0 \end{bmatrix}$$
 
 因此，关节受到非零的旋转力矩。
 
@@ -704,12 +655,7 @@ $$
 
 对于当前只有一个旋转关节的简单刚体，其旋转关系可以表示为：
 
-$$
-\mathbf{R}(q)
-=
-\mathbf{R}_0
-\mathbf{R}_{axis}(q-q_{ref})
-$$
+$$\mathbf{R}(q) = \mathbf{R}_0 \mathbf{R}_{axis}(q-q_{ref})$$
 
 其中：
 
@@ -946,16 +892,7 @@ euler="0 90 0"
 
 对于一个由多个旋转关节组成的机械臂，其关节配置可以表示为：
 
-$$
-\mathbf{q}
-=
-\begin{bmatrix}
-q_1\\
-q_2\\
-\vdots\\
-q_n
-\end{bmatrix}
-$$
+$$\mathbf{q} = \begin{bmatrix} q_1\\ q_2\\ \vdots\\ q_n \end{bmatrix}$$
 
 其中，$n$ 表示独立旋转关节的数量。
 
@@ -1085,11 +1022,7 @@ MuJoCo 允许在一个刚体中定义多个普通关节，从而组合不同的�
 
 旋转关节可以抽象表示为：
 
-$$
-J_{\mathrm{hinge}}
-=
-(\mathbf{p},\mathbf{a})
-$$
+$$J_{\mathrm{hinge}} = (\mathbf{p},\mathbf{a})$$
 
 其中：
 

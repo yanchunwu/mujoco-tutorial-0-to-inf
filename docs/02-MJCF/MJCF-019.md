@@ -222,15 +222,7 @@ Site 具有以下基本特点：
 
 由于该 site 直接定义在 worldbody 中，因此其位置就是世界坐标系中的位置：
 
-$$
-\mathbf{p}_{target}^{W}
-=
-\begin{bmatrix}
-0.5\\
-0.2\\
-0.8
-\end{bmatrix}
-$$
+$$\mathbf{p}_{target}^{W} = \begin{bmatrix} 0.5\\ 0.2\\ 0.8 \end{bmatrix}$$
 
 这种方式适合定义固定的任务目标位置。
 
@@ -258,33 +250,11 @@ $$
 
 假设刚体没有旋转，则 site 的世界位置为：
 
-$$
-\mathbf{p}_{site}^{W}
-=
-\begin{bmatrix}
-0.5\\
-0\\
-0.3
-\end{bmatrix}
-+
-\begin{bmatrix}
-0\\
-0\\
-0.1
-\end{bmatrix}
-$$
+$$\mathbf{p}_{site}^{W} = \begin{bmatrix} 0.5\\ 0\\ 0.3 \end{bmatrix} + \begin{bmatrix} 0\\ 0\\ 0.1 \end{bmatrix}$$
 
 因此：
 
-$$
-\mathbf{p}_{site}^{W}
-=
-\begin{bmatrix}
-0.5\\
-0\\
-0.4
-\end{bmatrix}
-$$
+$$\mathbf{p}_{site}^{W} = \begin{bmatrix} 0.5\\ 0\\ 0.4 \end{bmatrix}$$
 
 ### 6.3 刚体旋转后的 Site 位置
 
@@ -302,15 +272,7 @@ $$
 
 那么 site 的世界位置为：
 
-$$
-\boxed{
-\mathbf{p}_S^W
-=
-\mathbf{R}_B^W\mathbf{p}_S^B
-+
-\mathbf{t}_B^W
-}
-$$
+$$\boxed{ \mathbf{p}_S^W = \mathbf{R}_B^W\mathbf{p}_S^B + \mathbf{t}_B^W }$$
 
 这意味着，无论刚体如何平移或者旋转，site 都会保持与刚体之间的固定空间关系。
 
@@ -643,34 +605,17 @@ site 的局部坐标没有发生变化，但是世界坐标发生了变化。
 
 可以将其表示为：
 
-$$
-\mathcal{S}
-=
-(\mathbf{p}_S,\mathbf{R}_S)
-$$
+$$\mathcal{S} = (\mathbf{p}_S,\mathbf{R}_S)$$
 
 或者使用齐次变换矩阵表示：
 
-$$
-\mathbf{T}_{BS}
-=
-\begin{bmatrix}
-\mathbf{R}_{BS} & \mathbf{p}_{BS}\\
-\mathbf{0}^{\top} & 1
-\end{bmatrix}
-$$
+$$\mathbf{T}_{BS} = \begin{bmatrix} \mathbf{R}_{BS} & \mathbf{p}_{BS}\\ \mathbf{0}^{\top} & 1 \end{bmatrix}$$
 
 其中，$\mathbf{T}_{BS}$ 表示 site 坐标系到所属刚体坐标系的变换。
 
 当刚体在世界坐标系中的位姿为 $\mathbf{T}_{WB}$ 时：
 
-$$
-\boxed{
-\mathbf{T}_{WS}
-=
-\mathbf{T}_{WB}\mathbf{T}_{BS}
-}
-$$
+$$\boxed{ \mathbf{T}_{WS} = \mathbf{T}_{WB}\mathbf{T}_{BS} }$$
 
 因此，一个 site 可以完整地描述六自由度空间参考位姿。
 
@@ -846,15 +791,7 @@ $$
 
 顶面圆周上的四个关键点为：
 
-$$
-\mathbf{p}_{top,i}
-=
-\begin{bmatrix}
-r\cos\theta_i\\
-r\sin\theta_i\\
-h
-\end{bmatrix}
-$$
+$$\mathbf{p}_{top,i} = \begin{bmatrix} r\cos\theta_i\\ r\sin\theta_i\\ h \end{bmatrix}$$
 
 其中：
 
@@ -875,15 +812,7 @@ $$
 
 底面圆周关键点为：
 
-$$
-\mathbf{p}_{bottom,i}
-=
-\begin{bmatrix}
-r\cos\theta_i\\
-r\sin\theta_i\\
--h
-\end{bmatrix}
-$$
+$$\mathbf{p}_{bottom,i} = \begin{bmatrix} r\cos\theta_i\\ r\sin\theta_i\\ -h \end{bmatrix}$$
 
 顶部和底部使用相同的角度顺序，可以保证关键点索引在物体局部坐标系中的一致性。
 
@@ -1103,16 +1032,7 @@ print("Rotation:", rotation)
 
 其局部关键点集合可以表示为：
 
-$$
-\mathcal{P}^{B}
-=
-\{
-\mathbf{p}_1^B,
-\mathbf{p}_2^B,
-\ldots,
-\mathbf{p}_N^B
-\}
-$$
+$$\mathcal{P}^{B} = \{ \mathbf{p}_1^B, \mathbf{p}_2^B, \ldots, \mathbf{p}_N^B \}$$
 
 在时刻 $t$，刚体的世界位姿为：
 
@@ -1122,15 +1042,7 @@ $$
 
 那么每个关键点的世界坐标为：
 
-$$
-\boxed{
-\mathbf{p}_{i,t}^{W}
-=
-\mathbf{R}_t\mathbf{p}_i^B
-+
-\mathbf{t}_t
-}
-$$
+$$\boxed{ \mathbf{p}_{i,t}^{W} = \mathbf{R}_t\mathbf{p}_i^B + \mathbf{t}_t }$$
 
 对于连续 T 个时刻，可以得到关键点轨迹：
 
@@ -1308,19 +1220,7 @@ kp_05_top_y_negative
 
 如果任务只关心瓶子的中心轴方向，可以使用：
 
-$$
-\mathbf{a}
-=
-\frac{
-\mathbf{p}_{top}
--
-\mathbf{p}_{bottom}
-}{
-\|\mathbf{p}_{top}
--
-\mathbf{p}_{bottom}\|
-}
-$$
+$$\mathbf{a} = \frac{ \mathbf{p}_{top} - \mathbf{p}_{bottom} }{ \|\mathbf{p}_{top} - \mathbf{p}_{bottom}\| }$$
 
 来描述瓶子的轴向，而不必要求模型恢复不可观测的轴向旋转角度。
 
@@ -1353,21 +1253,11 @@ Site 还可以用于定义机器人需要到达的目标位置。
 
 那么机器人到达目标位置的误差可以表示为：
 
-$$
-\mathbf{e}
-=
-\mathbf{p}_{target}^{W}
--
-\mathbf{p}_{ee}^{W}
-$$
+$$\mathbf{e} = \mathbf{p}_{target}^{W} - \mathbf{p}_{ee}^{W}$$
 
 位置误差的大小为：
 
-$$
-d
-=
-\|\mathbf{e}\|_2
-$$
+$$d = \|\mathbf{e}\|_2$$
 
 可以进一步定义一个简单的任务成功条件：
 
@@ -1474,13 +1364,7 @@ $$
 
 八个角点可以表示为：
 
-$$
-\mathcal{P}
-=
-\{
-(\pm a,\pm b,\pm c)
-\}
-$$
+$$\mathcal{P} = \{ (\pm a,\pm b,\pm c) \}$$
 
 尝试为八个角点分别定义 site，并保证关键点名称与顺序一致。
 
@@ -1620,15 +1504,7 @@ site 可以提供任务判断所需要的参考位置和朝向，但抓取成功
 
 site 的核心空间变换关系为：
 
-$$
-\boxed{
-\mathbf{p}_S^W
-=
-\mathbf{R}_B^W\mathbf{p}_S^B
-+
-\mathbf{t}_B^W
-}
-$$
+$$\boxed{ \mathbf{p}_S^W = \mathbf{R}_B^W\mathbf{p}_S^B + \mathbf{t}_B^W }$$
 
 至此，我们已经掌握了 MuJoCo 刚体与运动结构建模中的四种核心元素。
 
@@ -1641,11 +1517,7 @@ $$
 
 因此，一个具有操作语义的机器人场景，可以在结构层面抽象为：
 
-$$
-\mathcal{M}
-=
-(\mathcal{B},\mathcal{G},\mathcal{J},\mathcal{S})
-$$
+$$\mathcal{M} = (\mathcal{B},\mathcal{G},\mathcal{J},\mathcal{S})$$
 
 其中：
 

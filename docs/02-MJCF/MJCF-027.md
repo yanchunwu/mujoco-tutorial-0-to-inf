@@ -95,11 +95,7 @@ $$
 
 其中，顶点集合为：
 
-$$
-\mathcal{V}
-=
-\{\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_N\}
-$$
+$$\mathcal{V} = \{\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_N\}$$
 
 每个顶点具有三维坐标：
 
@@ -109,11 +105,7 @@ $$
 
 面集合为：
 
-$$
-\mathcal{F}
-=
-\{\mathbf{f}_1,\mathbf{f}_2,\ldots,\mathbf{f}_M\}
-$$
+$$\mathcal{F} = \{\mathbf{f}_1,\mathbf{f}_2,\ldots,\mathbf{f}_M\}$$
 
 每个三角面由三个顶点的索引组成：
 
@@ -148,11 +140,7 @@ $$
 
 点云由一系列三维点组成：
 
-$$
-\mathcal{P}
-=
-\{\mathbf{p}_1,\mathbf{p}_2,\ldots,\mathbf{p}_N\}
-$$
+$$\mathcal{P} = \{\mathbf{p}_1,\mathbf{p}_2,\ldots,\mathbf{p}_N\}$$
 
 点云本身通常不包含明确的表面连接关系。
 
@@ -547,11 +535,7 @@ python main.py
 
 OBJ 文件中的每一个顶点都具有自己的三维坐标：
 
-$$
-{}^M\mathbf{v}_i
-=
-(x_i,y_i,z_i)
-$$
+$${}^M\mathbf{v}_i = (x_i,y_i,z_i)$$
 
 这些坐标共同定义了原始 Mesh 坐标系。
 
@@ -590,14 +574,7 @@ $$
 
 在不考虑额外资产预处理的情况下，可以将原始 Mesh 顶点到刚体坐标系的变换表示为：
 
-$$
-{}^B\mathbf{v}_i
-=
-{}^B\mathbf{R}_M
-{}^M\mathbf{v}_i
-+
-{}^B\mathbf{t}_M
-$$
+$${}^B\mathbf{v}_i = {}^B\mathbf{R}_M {}^M\mathbf{v}_i + {}^B\mathbf{t}_M$$
 
 ### 9.3 Body 坐标系
 
@@ -620,12 +597,7 @@ $$
 
 从概念上，可以将坐标变换链表示为：
 
-$$
-{}^W\mathbf{T}_M
-=
-{}^W\mathbf{T}_B
-{}^B\mathbf{T}_M
-$$
+$${}^W\mathbf{T}_M = {}^W\mathbf{T}_B {}^B\mathbf{T}_M$$
 
 其中：
 
@@ -816,14 +788,7 @@ $$
 
 其世界坐标为：
 
-$$
-{}^W\mathbf{v}_i
-=
-{}^W\mathbf{R}_G
-{}^G\mathbf{v}_i
-+
-{}^W\mathbf{t}_G
-$$
+$${}^W\mathbf{v}_i = {}^W\mathbf{R}_G {}^G\mathbf{v}_i + {}^W\mathbf{t}_G$$
 
 使用 NumPy 实现：
 
@@ -911,24 +876,11 @@ assert distances.min() < 1e-6
 
 假设我们有一个点集合：
 
-$$
-\mathcal{P}
-=
-\{\mathbf{p}_1,\ldots,\mathbf{p}_N\}
-$$
+$$\mathcal{P} = \{\mathbf{p}_1,\ldots,\mathbf{p}_N\}$$
 
 其凸包可以表示为：
 
-$$
-\operatorname{Conv}(\mathcal{P})
-=
-\left\{
-\sum_{i=1}^{N}\lambda_i\mathbf{p}_i
-\;\middle|\;
-\lambda_i\geq0,
-\sum_{i=1}^{N}\lambda_i=1
-\right\}
-$$
+$$\operatorname{Conv}(\mathcal{P}) = \left\{ \sum_{i=1}^{N}\lambda_i\mathbf{p}_i \;\middle|\; \lambda_i\geq0, \sum_{i=1}^{N}\lambda_i=1 \right\}$$
 
 直观地理解，凸包就是能够包围所有点的最小凸集合。
 
@@ -1351,16 +1303,7 @@ print(vertices_world)
 
 一个完整的机器人操作物体，通常不是仅仅使用一个高精度 Mesh，而是组合以下信息：
 
-$$
-\mathcal{O}
-=
-(
-\mathcal{M}_v,
-\mathcal{G}_c,
-\mathcal{I},
-\mathcal{K}
-)
-$$
+$$\mathcal{O} = ( \mathcal{M}_v, \mathcal{G}_c, \mathcal{I}, \mathcal{K} )$$
 
 其中：
 

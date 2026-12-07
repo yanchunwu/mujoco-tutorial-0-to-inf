@@ -522,13 +522,7 @@ $$
 
 则 AABB 的尺寸为：
 
-$$
-\mathbf{d}
-=
-\mathbf{v}_{\max}
--
-\mathbf{v}_{\min}
-$$
+$$\mathbf{d} = \mathbf{v}_{\max} - \mathbf{v}_{\min}$$
 
 即：
 
@@ -542,11 +536,7 @@ $$
 
 AABB 的中心为：
 
-$$
-\mathbf{c}
-=
-\frac{\mathbf{v}_{\min}+\mathbf{v}_{\max}}{2}
-$$
+$$\mathbf{c} = \frac{\mathbf{v}_{\min}+\mathbf{v}_{\max}}{2}$$
 
 需要注意，AABB 中心是几何包围盒的中心，并不一定等于物体质心。
 
@@ -822,19 +812,11 @@ $$
 
 假设原始 Mesh 尺寸为：
 
-$$
-\mathbf{d}_{\mathrm{mesh}}
-=
-(1.02,0.98,1.25)
-$$
+$$\mathbf{d}_{\mathrm{mesh}} = (1.02,0.98,1.25)$$
 
 真实物体尺寸为：
 
-$$
-\mathbf{d}_{\mathrm{real}}
-=
-(0.08,0.08,0.10)
-$$
+$$\mathbf{d}_{\mathrm{real}} = (0.08,0.08,0.10)$$
 
 三个方向分别计算得到：
 
@@ -866,30 +848,11 @@ $$
 
 定义优化目标：
 
-$$
-s^*
-=
-\arg\min_{s>0}
-\left\|
-s\mathbf{d}_{\mathrm{mesh}}
--
-\mathbf{d}_{\mathrm{real}}
-\right\|_2^2
-$$
+$$s^* = \arg\min_{s>0} \left\| s\mathbf{d}_{\mathrm{mesh}} - \mathbf{d}_{\mathrm{real}} \right\|_2^2$$
 
 其解析解为：
 
-$$
-s^*
-=
-\frac{
-\mathbf{d}_{\mathrm{mesh}}^\top
-\mathbf{d}_{\mathrm{real}}
-}{
-\mathbf{d}_{\mathrm{mesh}}^\top
-\mathbf{d}_{\mathrm{mesh}}
-}
-$$
+$$s^* = \frac{ \mathbf{d}_{\mathrm{mesh}}^\top \mathbf{d}_{\mathrm{real}} }{ \mathbf{d}_{\mathrm{mesh}}^\top \mathbf{d}_{\mathrm{mesh}} }$$
 
 对于上述数据，得到：
 
@@ -1397,11 +1360,7 @@ mass="0.2"
 
 对于在统一物体坐标系下定义的关键点集合：
 
-$$
-\mathcal{K}
-=
-\{\mathbf{k}_1,\mathbf{k}_2,\ldots,\mathbf{k}_N\}
-$$
+$$\mathcal{K} = \{\mathbf{k}_1,\mathbf{k}_2,\ldots,\mathbf{k}_N\}$$
 
 其缩放后的坐标为：
 
@@ -1451,26 +1410,11 @@ flowchart TD
 
 分别计算：
 
-$$
-s_{\mathrm{top}}
-=
-\frac{0.08}{0.80}
-=0.1
-$$
+$$s_{\mathrm{top}} = \frac{0.08}{0.80} =0.1$$
 
-$$
-s_{\mathrm{bottom}}
-=
-\frac{0.05}{0.50}
-=0.1
-$$
+$$s_{\mathrm{bottom}} = \frac{0.05}{0.50} =0.1$$
 
-$$
-s_{\mathrm{height}}
-=
-\frac{0.10}{1.00}
-=0.1
-$$
+$$s_{\mathrm{height}} = \frac{0.10}{1.00} =0.1$$
 
 三个参考尺寸具有一致的缩放系数。
 
@@ -1494,13 +1438,7 @@ $$
 
 则可以通过以下公式计算杯口直径：
 
-$$
-D_{\mathrm{mesh}}
-=
-\left\|
-\mathbf{k}_1-\mathbf{k}_2
-\right\|_2
-$$
+$$D_{\mathrm{mesh}} = \left\| \mathbf{k}_1-\mathbf{k}_2 \right\|_2$$
 
 进而得到尺度系数：
 
@@ -1814,13 +1752,7 @@ Mesh 的尺度校准可以概括为三个步骤。
 
 第一步：测量原始模型尺寸。
 
-$$
-\mathbf{d}_{\mathrm{mesh}}
-=
-\mathbf{v}_{\max}
--
-\mathbf{v}_{\min}
-$$
+$$\mathbf{d}_{\mathrm{mesh}} = \mathbf{v}_{\max} - \mathbf{v}_{\min}$$
 
 第二步：根据真实物体尺寸估计缩放系数。
 
